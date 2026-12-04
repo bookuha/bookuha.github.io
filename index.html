@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andrii Pidhorodetskyi's notes on production systems, observability, and deployment.">
+<title>Production Notes | Andrii Pidhorodetskyi</title>
+<style>
+html { color-scheme: light dark; }
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+header h1, nav, .index, footer { font-family: monospace; }
+nav { margin-block: 1rem; }
+article { margin-block: 2.5rem; }
+h1, h2, h3 { line-height: 1.2; }
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>Production Notes</h1>
+  <p>Andrii Pidhorodetskyi · Site Reliability Engineer</p>
+  <nav aria-label="Site navigation">
+    <a href="#index">Index</a> |
+    <a href="#about">About</a> |
+    <a href="mailto:apidhorodetskyi.devops@gmail.com">Mail</a>
+  </nav>
+</header>
+<hr>
+<main>
+  <p>Field notes on production systems, observability, and deployment.</p>
+
+  <section id="index" aria-labelledby="index-heading">
+    <h2 id="index-heading">Index</h2>
+    <ul class="index">
+      <li><a href="#telemetry">Moving production telemetry off Datadog</a></li>
+      <li><a href="#deployments">Moving deployments from HashiStack to Argo CD</a></li>
+      <li><a href="#on-call">Storage outage and production upgrades</a></li>
+      <li><a href="#onboarding">Getting services into production</a></li>
+      <li><a href="#terraform">Deleting old Terraform and YAML</a></li>
+    </ul>
+  </section>
+  <hr>
+
+  <article id="telemetry">
+    <h2>Moving production telemetry off Datadog</h2>
+    <p>I designed the replacement observability platform and led the migration to Splunk. The work covered OpenTelemetry pipelines, application and infrastructure monitoring, more than 200 monitors, over 50 synthetic checks, and about 50 dashboards. The migration cut costs by $60,000 a month.</p>
+    <p>Product telemetry was a separate stream of work. I owned delivery to the data science teams and worked with engineers in other departments on cross-project integrations.</p>
+  </article>
+  <hr>
+
+  <article id="deployments">
+    <h2>Moving deployments from HashiStack to Argo CD</h2>
+    <p>Two of us built the Kubernetes deployment platform with Argo CD and moved workloads over from HashiStack. Production releases went down to five or six minutes, about a tenth of the previous release time. The migration saved approximately $15,000 a month.</p>
+    <p>The production environment had six Kubernetes clusters with roughly 300 nodes. The application side had over 30 backend services and more than 15 frontends and microfrontends.</p>
+  </article>
+  <hr>
+
+  <article id="on-call">
+    <h2>Storage outage and production upgrades</h2>
+    <p>A storage outage affected multiple regions. I led recovery and restored service within the SLO. Other on-call work included investigating and resolving production incidents during the team rotation.</p>
+    <p>I also ran production cutovers and upgrades of Kubernetes, MongoDB, Amazon RDS, and OpenSearch.</p>
+  </article>
+  <hr>
+
+  <article id="onboarding">
+    <h2>Getting services into production</h2>
+    <p>I handled onboarding for applications running on Kubernetes and Vercel. That included container builds, CI/CD, and Terraform, along with the secrets, networking, TLS, and monitoring each application needed in production.</p>
+  </article>
+  <hr>
+
+  <article id="terraform">
+    <h2>Deleting old Terraform and YAML</h2>
+    <p>I removed about 30,000 lines of obsolete and redundant Terraform and YAML. Separately, AWS infrastructure changes reduced the bill by about $10,000 a month. I also maintained access and worked through findings from Wiz and Trivy.</p>
+  </article>
+  <hr>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm an SRE at SoftServe, based in Bulgaria. I work with Linux, AWS, Terraform, Kubernetes, Argo CD, OpenTelemetry, Splunk, Bash, and Python.</p>
+    <p>I hold bachelor's and master's degrees in Software Engineering from West Ukrainian National University and the AWS Certified Solutions Architect – Associate certification.</p>
+    <p><a href="mailto:apidhorodetskyi.devops@gmail.com">apidhorodetskyi.devops@gmail.com</a></p>
+  </section>
+</main>
+<hr>
+<footer><a href="#top">Back to top</a></footer>
+</body>
+</html>
